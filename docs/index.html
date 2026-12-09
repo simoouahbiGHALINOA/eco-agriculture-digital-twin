@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A deterministic agriculture field digital twin with bounded soil state and replayable weather and operation inputs.">
+  <title>ECO Agriculture Digital Twin</title>
+  <style>
+    :root{color-scheme:light;--ink:#20352c;--muted:#607269;--line:#dce7dc;--green:#367a45;--deep:#173b2b;--lime:#d8f09b;--paper:#f6f8f2;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:var(--deep);color:white;padding:22px max(24px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}
+    header a{color:#e2f5c5;text-decoration:none}.brand{font-weight:750;letter-spacing:.03em}
+    main{max-width:1120px;margin:auto;padding:58px 24px 80px}.hero{max-width:800px}.eyebrow{color:var(--green);font-weight:750;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
+    h1{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.055em;margin:.45rem 0 1rem}.lead{font-size:1.18rem;max-width:710px}
+    h2{line-height:1.2;letter-spacing:-.025em}p{color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 42px}.button{background:var(--green);color:white;padding:11px 17px;border-radius:8px;text-decoration:none;font-weight:700}.button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{margin:.25rem 0}.card p{margin-bottom:0}
+    .meters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.meter{background:white;border:1px solid var(--line);padding:16px;border-radius:12px}.meter strong{display:block;color:var(--green);font-size:1.2rem}.meter span{color:var(--muted);font-size:.9rem}
+    pre{overflow:auto;background:var(--deep);color:#e8f3dd;padding:18px;border-radius:12px;font-size:.91rem}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .section{margin-top:62px}footer{border-top:1px solid var(--line);margin-top:64px;padding-top:20px;font-size:.9rem}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.meters{grid-template-columns:1fr}main{padding-top:38px}}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="#top">ECO / AGRICULTURE</a><a href="architecture.md">Model architecture ↗</a></header>
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow">Field digital twin · JavaScript · Deterministic model</div>
+      <h1>A field model you can replay, inspect, and bound.</h1>
+      <p class="lead">Advance a field's soil-moisture, temperature, and nitrogen state from explicit weather and operation inputs. Identical state plus identical controls always yields identical output—no random drift or hidden clock.</p>
+      <div class="actions"><a class="button" href="https://github.com/simoouahbighalinoa/eco-agriculture-digital-twin">Explore the source</a><a class="button secondary" href="architecture.md">Read model details</a></div>
+    </section>
+
+    <section aria-labelledby="readings">
+      <h2 id="readings">Bounded state variables</h2>
+      <div class="meters">
+        <div class="meter"><strong>0–100%</strong><span>Soil moisture</span></div>
+        <div class="meter"><strong>−10–60 °C</strong><span>Soil temperature</span></div>
+        <div class="meter"><strong>0–2,000 ppm</strong><span>Soil nitrogen</span></div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Model properties">
+      <article class="card"><h3>Repeatable steps</h3><p>Fixed, documented coefficients transform rain, irrigation, evapotranspiration, nutrient addition, and temperature change.</p></article>
+      <article class="card"><h3>Input and state bounds</h3><p>Range checks reject invalid controls; resulting readings clamp to supported ranges and round to two decimals.</p></article>
+      <article class="card"><h3>Finite observation history</h3><p>Each update creates a numbered revision; the latest 256 input/output snapshots remain attached to the field.</p></article>
+    </section>
+
+    <section class="section" aria-labelledby="quickstart">
+      <h2 id="quickstart">Run locally</h2>
+      <pre><code>npm ci
+npm run lint
+npm test
+npm run build
+npm start</code></pre>
+      <p>Node.js 20 or newer. The API listens at <code>127.0.0.1:4173</code> and stores JSON under <code>.data/</code> unless <code>ECO_DATA_DIR</code> is set.</p>
+    </section>
+
+    <section class="section" aria-labelledby="api">
+      <h2 id="api">Field API</h2>
+      <p><code>POST /fields</code> creates a parcel. <code>GET /fields/:id</code> returns its readings and history. <code>POST /fields/:id/steps</code> advances one revision.</p>
+      <pre><code>POST /fields/north-7/steps
+{"rainMm":12,"irrigationMm":3,"evapotranspirationMm":4,"nitrogenAddedPpm":8}</code></pre>
+      <p>Water controls accept 0–500 mm each; nitrogen addition accepts 0–500 ppm; temperature change accepts −25–25 °C. Omitted controls are zero.</p>
+    </section>
+
+    <footer><strong>ECO Agriculture Digital Twin</strong><p>A transparent, illustrative field-state model—not a calibrated yield forecast or agronomic prescription.</p></footer>
+  </main>
+</body>
+</html>
