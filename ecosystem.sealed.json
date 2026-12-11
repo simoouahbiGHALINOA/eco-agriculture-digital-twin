@@ -1,0 +1,8 @@
+{
+  "algorithm": "aes-256-gcm",
+  "repository": "eco-agriculture-digital-twin",
+  "iv": "drkmKKzkbhvduk6I",
+  "authTag": "rmMhMzTFRPHOUDfipEqH2Q",
+  "ciphertext": "2ZzlNBYLTZtre8QsFtNdzdT9yrIeImKF2Llr8xgfr6XPRgfMrSdPIaky9dIttSLHsTFty9M0cm8qrwh2ixBPolStsFoNKgdhFYkf4y9ittCC6ooffqtDOvTYwcgD5h9S_JnRr2OCmtNDAxuHf3PCYJG2MyIS1AKu-9jPNOzQWW-aqitkx91VZ98_EFzsHqX6Rtxbz6sMzXJGw_9XoboRPdErvG7pTB-WNWPt6EOvzf85WVwLERqIgbKteKUXxQtIrfool9oCyGAtaBA429e6HW6KxSzZoe8i9lJKyJwIvfo-IJ1seb6gEjd206I7AJo5eQtHuXoLG64xruJiXGT8hntDRKa9okiwOLjXLBnNPDzC3o4MPv9vpqs9xkxVO5emePLyJSFkkFvtBMEhhAohIgksRPBDBPuj7rZs_YITrkecPy8rJTJZxEUEtYq5Dqx7t2UvJqz2LdRqzZYGLR5IS2st9ObxVnY8FnDq0__VEBQEq0A2oh4C_o8qipX1q44kdyBfF36a_weTtkhUoqSu7ks4iOjXMU7Jz4jwdmOBpmO-1oDCBih6ofce9phZMGsVaKb3l-azz-fBNm_dUpQKuEUQi_DxeKx-iNOcROPC-KRXV21mqQoGHiU2xviaZIOTaAwwJbsNvcstpibY7cJ-wtr1HjityHI-aokLZuI0I0cYfJATGEUoPNyolkDP4kyR7OD4WGUvdpcoj5pTtJUYbRo3A0y77lfKzgwJG_xtCwFTdfLdb3DNI96z9gSITkVv_Ssovs4qOOb0fQ",
+  "encryptedAt": "2026-12-11T05:02:28.021Z"
+}
