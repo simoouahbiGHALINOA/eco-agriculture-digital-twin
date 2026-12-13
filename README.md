@@ -440,13 +440,13 @@ NEXT to: Ghali and Noa
 <!-- Account verification: simoouahbiGHALINOA -->
 
 <!-- ECO-SYS PROFILE START -->
-## 🌾 🌽 🪞 🧬 🧰 🫘 🐍 Agriculture Digital Twin
+## 🌾 Agriculture Digital Twin
 
-**About:** Deterministic agriculture field digital twin with bounded soil moisture, temperature, nitrogen, and replayable observations.
+**About 🌽:** Deterministic agriculture field digital twin with bounded soil 🪞 moisture, temperature, nitrogen, and replayable observations. | ECO-SYS
 
-🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-agriculture-digital-twin/](https://simoouahbighalinoa.github.io/eco-agriculture-digital-twin/)
+🧬 **Website:** [https://simoouahbighalinoa.github.io/eco-agriculture-digital-twin/](https://simoouahbighalinoa.github.io/eco-agriculture-digital-twin/)
 
-💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🫘
 
-✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+🐍 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
